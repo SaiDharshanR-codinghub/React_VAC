@@ -1,0 +1,141 @@
+:root {
+  --background: #181a1b;
+  --surface: #23262b;
+  --elevated: #282c34;
+  --border: #32363d;
+  --text-main: #e6e6e6;
+  --text-soft: #b5bcc7;
+  --primary: #2196f3;
+  --danger: #fb3640;
+  --shadow: 0 2px 10px #000a;
+  --highlight: #262b31;
+  --accent: #232d3c;
+}
+
+body {
+  background: var(--background);
+  color: var(--text-main);
+}
+
+.container {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 24px;
+  font-family: system-ui, sans-serif;
+}
+
+h1,
+h2,
+h3 {
+  color: var(--text-main);
+}
+
+.products {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.card {
+  background: var(--surface);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  width: 250px;
+  padding: 18px 12px 18px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border: 1px solid var(--border);
+  transition: box-shadow 0.2s;
+}
+
+.card:hover {
+  box-shadow: 0 4px 24px #1383ca66;
+}
+
+.card img {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  margin-bottom: 12px;
+  border-radius: 12px;
+  background: var(--accent);
+  border: 1px solid var(--border);
+}
+
+.card h3 {
+  font-size: 1.12em;
+  margin: 0 0 8px 0;
+}
+
+.card button {
+  margin-top: 14px;
+  padding: 7px 18px;
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1em;
+  transition: 0.15s;
+  box-shadow: 0 2px 6px #0007;
+}
+
+.card button.selected {
+  background: var(--danger);
+}
+
+.card button:disabled {
+  background: #435769;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.card > div {
+  color: var(--text-soft);
+}
+
+.compare-table {
+  margin-top: 32px;
+  padding: 22px;
+  background: var(--elevated);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+}
+
+.compare-table h2 {
+  margin-top: 0;
+  color: var(--text-main);
+}
+
+.compare-table table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 14px;
+}
+
+.compare-table th,
+.compare-table td {
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  text-align: center;
+}
+
+.compare-table th {
+  background: var(--highlight);
+  color: #ffe6af;
+  font-weight: 500;
+}
+
+.compare-table td {
+  color: var(--text-main);
+  background: var(--surface);
+}
+
+@media (max-width: 770px) {
+  .products {
+    flex-direction: column;
+    align-items: center;
+  }
+}
